@@ -483,32 +483,133 @@
 
 
   <!-- GitHub Stats Section -->
-  <section id="stats" class="section fade-in">
-    <div class="card fade-in">
-      <h2>GitHub Stats</h2>
+<section id="stats" class="section fade-in">
+  <div class="card github-dashboard">
 
-      <div class="stats-grid fade-in"
-        style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; align-items:center;">
+    <div class="github-header">
+      <div>
+        <h2>GitHub Stats</h2>
+        <p class="github-subtitle">
+          Live statistics from my GitHub profile
+        </p>
+      </div>
 
-        <!-- GitHub Overall Stats -->
-        <img
-          src="https://github-readme-stats-sigma-five.vercel.app/api?username=kjuhi-18&show_icons=true&theme=tokyonight"
-          alt="GitHub Stats" style="max-width:100%; width:420px; border-radius:12px;" />
+      <a
+        href="https://github.com/kjuhi-18"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="github-profile-btn"
+      >
+        <span>View GitHub</span>
+        ↗
+      </a>
+    </div>
 
-        <!-- Top Languages -->
-        <img
-          src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=kjuhi-18&layout=compact&theme=tokyonight"
-          alt="Top Languages" style="max-width:100%; width:350px; border-radius:12px;" />
+    <!-- Loading -->
+    <div id="github-loading" class="github-loading">
+      <div class="loading-spinner"></div>
+      <span>Loading GitHub statistics...</span>
+    </div>
 
-        <!-- Contribution Graph -->
-        <img
-          src="https://github-readme-activity-graph.vercel.app/graph?username=kjuhi-18&theme=react-dark&hide_border=true"
-          alt="Contribution Graph" style="max-width:100%; width:850px; border-radius:12px;" />
+    <!-- Dashboard -->
+    <div id="github-content" style="display:none;">
+
+      <!-- Main Statistics -->
+      <div class="github-stat-grid">
+
+        <div class="github-stat-card">
+          <div class="stat-icon">📦</div>
+          <div>
+            <span class="stat-label">Repositories</span>
+            <strong id="github-repos">--</strong>
+          </div>
+        </div>
+
+        <div class="github-stat-card">
+          <div class="stat-icon">⭐</div>
+          <div>
+            <span class="stat-label">Total Stars</span>
+            <strong id="github-stars">--</strong>
+          </div>
+        </div>
+
+        <div class="github-stat-card">
+          <div class="stat-icon">👥</div>
+          <div>
+            <span class="stat-label">Followers</span>
+            <strong id="github-followers">--</strong>
+          </div>
+        </div>
+
+        <div class="github-stat-card">
+          <div class="stat-icon">🔗</div>
+          <div>
+            <span class="stat-label">Following</span>
+            <strong id="github-following">--</strong>
+          </div>
+        </div>
 
       </div>
-    </div>
-  </section>
 
+
+      <!-- Languages + Activity -->
+      <div class="github-main-grid">
+
+        <!-- Languages -->
+        <div class="github-panel">
+
+          <div class="panel-title">
+            <h3>Most Used Languages</h3>
+          </div>
+
+          <div id="github-languages"></div>
+
+        </div>
+
+
+        <!-- Recent Activity -->
+        <div class="github-panel">
+
+          <div class="panel-title">
+            <h3>Recent Activity</h3>
+          </div>
+
+          <div id="github-activity"></div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Repositories -->
+      <div class="github-panel repositories-panel">
+
+        <div class="panel-title">
+          <h3>Recent Projects</h3>
+
+          <a
+            href="https://github.com/kjuhi-18?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View all →
+          </a>
+        </div>
+
+        <div id="github-repositories" class="repositories-grid"></div>
+
+      </div>
+
+    </div>
+
+    <!-- Error -->
+    <div id="github-error" class="github-error" style="display:none;">
+      <strong>GitHub statistics unavailable</strong>
+      <span>Please try again later.</span>
+    </div>
+
+  </div>
+</section>
 
   <!-- Contact Section -->
   <section id="contact" class="section fade-in">
@@ -543,6 +644,303 @@
   </div>
 
   <script src="script.js"></script>
+<script>
+async function loadGitHubStats() {
+
+  const loading = document.getElementById("github-loading");
+  const content = document.getElementById("github-content");
+  const error = document.getElementById("github-error");
+
+  try {
+
+    const response = await fetch("/api/github-stats");
+
+    if (!response.ok) {
+      throw new Error("GitHub API request failed");
+    }
+
+    const data = await response.json();
+
+    // ----------------------------------------
+    // Basic statistics
+    // ----------------------------------------
+
+    document.getElementById("github-repos").textContent =
+      data.publicRepos;
+
+    document.getElementById("github-stars").textContent =
+      data.totalStars;
+
+    document.getElementById("github-followers").textContent =
+      data.followers;
+
+    document.getElementById("github-following").textContent =
+      data.following;
+
+
+    // ----------------------------------------
+    // Languages
+    // ----------------------------------------
+
+    const languagesContainer =
+      document.getElementById("github-languages");
+
+    languagesContainer.innerHTML = "";
+
+    if (data.languages && data.languages.length > 0) {
+
+      data.languages.forEach(language => {
+
+        const row = document.createElement("div");
+
+        row.className = "language-row";
+
+        row.innerHTML = `
+          <div class="language-info">
+            <span class="language-name">
+              ${language.name}
+            </span>
+
+            <span class="language-percent">
+              ${language.percentage}%
+            </span>
+          </div>
+
+          <div class="language-bar">
+            <div
+              class="language-fill"
+              style="width:${language.percentage}%"
+            ></div>
+          </div>
+        `;
+
+        languagesContainer.appendChild(row);
+      });
+
+    } else {
+
+      languagesContainer.innerHTML = `
+        <p style="color:#64748b;">
+          Language data unavailable.
+        </p>
+      `;
+    }
+
+
+    // ----------------------------------------
+    // Recent activity
+    // ----------------------------------------
+
+    const activityContainer =
+      document.getElementById("github-activity");
+
+    activityContainer.innerHTML = "";
+
+    if (
+      data.recentActivity &&
+      data.recentActivity.length > 0
+    ) {
+
+      data.recentActivity.slice(0, 6).forEach(activity => {
+
+        const item = document.createElement("div");
+
+        item.className = "activity-item";
+
+        const activityIcon =
+          getActivityIcon(activity.type);
+
+        const activityName =
+          formatActivityType(activity.type);
+
+        const date =
+          formatDate(activity.date);
+
+        item.innerHTML = `
+          <div class="activity-icon">
+            ${activityIcon}
+          </div>
+
+          <div class="activity-info">
+
+            <div class="activity-type">
+              ${activityName}
+            </div>
+
+            <div class="activity-repo">
+              ${activity.repo}
+            </div>
+
+          </div>
+
+          <div class="activity-date">
+            ${date}
+          </div>
+        `;
+
+        activityContainer.appendChild(item);
+
+      });
+
+    } else {
+
+      activityContainer.innerHTML = `
+        <p style="color:#64748b;">
+          No recent public activity.
+        </p>
+      `;
+    }
+
+
+    // ----------------------------------------
+    // Repositories
+    // ----------------------------------------
+
+    const repositoryContainer =
+      document.getElementById("github-repositories");
+
+    repositoryContainer.innerHTML = "";
+
+    data.repositories.forEach(repo => {
+
+      const card =
+        document.createElement("a");
+
+      card.className = "repository-card";
+
+      card.href = repo.url;
+
+      card.target = "_blank";
+
+      card.rel = "noopener noreferrer";
+
+      card.innerHTML = `
+        <div class="repository-name">
+          ${repo.name}
+        </div>
+
+        <div class="repository-description">
+          ${repo.description || "No description available."}
+        </div>
+
+        <div class="repository-meta">
+
+          <span>
+            ${repo.language || "Code"}
+          </span>
+
+          <span>
+            ⭐ ${repo.stars}
+          </span>
+
+          <span>
+            🍴 ${repo.forks}
+          </span>
+
+        </div>
+      `;
+
+      repositoryContainer.appendChild(card);
+
+    });
+
+
+    // ----------------------------------------
+    // Show dashboard
+    // ----------------------------------------
+
+    loading.style.display = "none";
+
+    content.style.display = "block";
+
+  } catch (err) {
+
+    console.error("GitHub Stats Error:", err);
+
+    loading.style.display = "none";
+
+    error.style.display = "flex";
+  }
+}
+
+
+/* =========================================
+   Activity helpers
+========================================= */
+
+function getActivityIcon(type) {
+
+  const icons = {
+
+    PushEvent: "⬆️",
+
+    CreateEvent: "✨",
+
+    PullRequestEvent: "🔀",
+
+    IssuesEvent: "🐛",
+
+    IssueCommentEvent: "💬",
+
+    ForkEvent: "🍴",
+
+    WatchEvent: "⭐",
+
+    DeleteEvent: "🗑️"
+
+  };
+
+  return icons[type] || "📌";
+}
+
+
+function formatActivityType(type) {
+
+  const names = {
+
+    PushEvent: "Pushed commits",
+
+    CreateEvent: "Created repository",
+
+    PullRequestEvent: "Pull request activity",
+
+    IssuesEvent: "Issue activity",
+
+    IssueCommentEvent: "Commented on issue",
+
+    ForkEvent: "Forked repository",
+
+    WatchEvent: "Starred repository",
+
+    DeleteEvent: "Deleted content"
+
+  };
+
+  return names[type] || "GitHub activity";
+}
+
+
+function formatDate(dateString) {
+
+  const date =
+    new Date(dateString);
+
+  return date.toLocaleDateString(
+    "en-IN",
+    {
+      day: "numeric",
+      month: "short"
+    }
+  );
+}
+
+
+/* =========================================
+   Start
+========================================= */
+
+loadGitHubStats();
+</script>
 </body>
 
 </html>
