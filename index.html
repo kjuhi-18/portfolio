@@ -483,89 +483,31 @@
 
 
   <!-- GitHub Stats Section -->
-<section id="stats" class="section fade-in">
+  <section id="stats" class="section fade-in">
+    <div class="card fade-in">
+      <h2>GitHub Stats</h2>
 
-  <div class="card github-dashboard">
+      <div class="stats-grid fade-in"
+        style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; align-items:center;">
 
-    <div class="github-header">
-      <div>
-        <h2>GitHub Stats</h2>
-        <p>My GitHub activity and open-source overview</p>
+        <!-- GitHub Overall Stats -->
+        <img
+          src="https://github-readme-stats.vercel.app/api?username=kjuhi-18&show_icons=true&theme=tokyonight"
+          alt="GitHub Stats" style="max-width:100%; width:420px; border-radius:12px;" />
+
+        <!-- Top Languages -->
+        <img
+          src="https://github-readme-stats.vercel.app/api/top-langs/?username=kjuhi-18&layout=compact&theme=tokyonight"
+          alt="Top Languages" style="max-width:100%; width:350px; border-radius:12px;" />
+
+        <!-- Contribution Graph -->
+        <img
+          src="https://github-readme-activity-graph.vercel.app/graph?username=kjuhi-18&theme=react-dark&hide_border=true"
+          alt="Contribution Graph" style="max-width:100%; width:850px; border-radius:12px;" />
+
       </div>
-
-      <a
-        href="https://github.com/kjuhi-18"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="github-btn"
-      >
-        View GitHub →
-      </a>
     </div>
-
-    <!-- Statistics -->
-    <div class="github-stats-grid">
-
-      <div class="github-stat">
-        <span class="github-stat-icon">📦</span>
-        <div>
-          <small>Repositories</small>
-          <strong id="github-repos">--</strong>
-        </div>
-      </div>
-
-      <div class="github-stat">
-        <span class="github-stat-icon">⭐</span>
-        <div>
-          <small>Total Stars</small>
-          <strong id="github-stars">--</strong>
-        </div>
-      </div>
-
-      <div class="github-stat">
-        <span class="github-stat-icon">👥</span>
-        <div>
-          <small>Followers</small>
-          <strong id="github-followers">--</strong>
-        </div>
-      </div>
-
-      <div class="github-stat">
-        <span class="github-stat-icon">👤</span>
-        <div>
-          <small>Following</small>
-          <strong id="github-following">--</strong>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- GitHub Charts / Breakdown -->
-    <div class="github-chart-grid">
-
-      <!-- Languages -->
-      <div class="github-chart-card">
-        <h3>Top Languages</h3>
-        <p>Most used languages across public repositories</p>
-        <div class="github-chart-wrapper">
-          <canvas id="languageChart"></canvas>
-        </div>
-      </div>
-
-      <!-- Activity -->
-      <div class="github-chart-card">
-        <h3>Recent Activity</h3>
-        <p>Public events & contributions</p>
-        <div id="activityContainer" class="github-activity-container">
-          <p class="loading-text">Loading activity...</p>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
+  </section>
 
   <!-- Contact Section -->
   <section id="contact" class="section fade-in">
@@ -599,8 +541,7 @@
   </main>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="script.js"></script>
+  <script src="script.js"></script>
 
 </body>
 
