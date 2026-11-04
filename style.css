@@ -1117,3 +1117,86 @@ header {
   }
 
 }
+
+/* =========================================
+   ACTIVITY FEED STYLES
+========================================= */
+
+.github-activity-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 220px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.github-activity-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.github-activity-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.2);
+  border-radius: 10px;
+}
+
+.activity-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(9, 18, 32, 0.6);
+  border: 1px solid rgba(0, 212, 255, 0.08);
+  border-radius: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.activity-row:hover {
+  transform: translateX(4px);
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.activity-badge {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.activity-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-desc {
+  font-size: 0.88rem;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activity-desc a {
+  color: #00d9ff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.activity-desc a:hover {
+  text-decoration: underline;
+}
+
+.activity-time {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.activity-empty, .loading-text {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 2rem 0;
+  margin: auto;
+}

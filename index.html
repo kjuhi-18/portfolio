@@ -490,7 +490,7 @@
     <div class="github-header">
       <div>
         <h2>GitHub Stats</h2>
-        <p>My GitHub activity and open-source work</p>
+        <p>My GitHub activity and open-source overview</p>
       </div>
 
       <a
@@ -503,44 +503,35 @@
       </a>
     </div>
 
-
     <!-- Statistics -->
-
     <div class="github-stats-grid">
 
       <div class="github-stat">
         <span class="github-stat-icon">📦</span>
-
         <div>
           <small>Repositories</small>
           <strong id="github-repos">--</strong>
         </div>
       </div>
 
-
       <div class="github-stat">
         <span class="github-stat-icon">⭐</span>
-
         <div>
           <small>Total Stars</small>
           <strong id="github-stars">--</strong>
         </div>
       </div>
 
-
       <div class="github-stat">
         <span class="github-stat-icon">👥</span>
-
         <div>
           <small>Followers</small>
           <strong id="github-followers">--</strong>
         </div>
       </div>
 
-
       <div class="github-stat">
         <span class="github-stat-icon">👤</span>
-
         <div>
           <small>Following</small>
           <strong id="github-following">--</strong>
@@ -549,80 +540,25 @@
 
     </div>
 
+    <!-- GitHub Charts / Breakdown -->
+    <div class="github-chart-grid">
 
-    <!-- Recent Repositories -->
-<!-- GitHub Charts -->
-<div class="github-chart-grid">
-
-  <!-- Languages -->
-  <div class="github-chart-card">
-
-    <h3>Languages</h3>
-
-    <p>
-      Languages used across my repositories
-    </p>
-
-    <div class="github-chart-wrapper">
-      <canvas id="languageChart"></canvas>
-    </div>
-
-  </div>
-
-
-  <!-- Activity -->
-  <div class="github-chart-card">
-
-    <h3>GitHub Activity</h3>
-
-    <p>
-      Public GitHub activity over the last 30 days
-    </p>
-
-    <div class="github-chart-wrapper">
-      <canvas id="activityChart"></canvas>
-    </div>
-
-  </div>
-
-</div>
-
-
-<!-- Stars -->
-<div class="github-chart-card github-stars-chart">
-
-  <h3>Stars by Repository</h3>
-
-  <p>
-    Repositories with the highest number of stars
-  </p>
-
-  <div class="github-star-chart-wrapper">
-    <canvas id="starChart"></canvas>
-  </div>
-
-</div>
-    <div class="github-repositories">
-
-      <div class="github-section-title">
-        <h3>Recent Repositories</h3>
-
-        <a
-          href="https://github.com/kjuhi-18?tab=repositories"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View all →
-        </a>
+      <!-- Languages -->
+      <div class="github-chart-card">
+        <h3>Top Languages</h3>
+        <p>Most used languages across public repositories</p>
+        <div class="github-chart-wrapper">
+          <canvas id="languageChart"></canvas>
+        </div>
       </div>
 
-      <div
-        id="github-repo-list"
-        class="github-repo-grid"
-      >
-
-        <p>Loading repositories...</p>
-
+      <!-- Activity -->
+      <div class="github-chart-card">
+        <h3>Recent Activity</h3>
+        <p>Public events & contributions</p>
+        <div id="activityContainer" class="github-activity-container">
+          <p class="loading-text">Loading activity...</p>
+        </div>
       </div>
 
     </div>

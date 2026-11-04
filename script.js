@@ -398,3 +398,180 @@ if (workshopBtn) {
 // =============================
 loadProjects();
 loadLearningRepos();
+
+// =============================
+// Live GitHub Stats Dashboard
+// =============================
+const GITHUB_USERNAME = "kjuhi-18";
+let languageChartInstance = null;
+
+async function fetchGitHubStats() {
+  const reposEl = document.getElementById("github-repos");
+  const starsEl = document.getElementById("github-stars");
+  const followersEl = document.getElementById("github-followers");
+  const followingEl = document.getElementById("github-following");
+  const activityEl = document.getElementById("activityContainer");
+  const langCanvas = document.getElementById("languageChart");
+
+  if (!reposEl) return;
+
+  try {
+    // 1. Fetch User Profile
+    const profileRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}`);
+    if (profileRes.ok) {
+      const profile = await profileRes.json();
+      if (reposEl) reposEl.textContent = profile.public_repos ?? "--";
+      if (followersEl) followersEl.textContent = profile.followers ?? "--";
+      if (followingEl) followingEl.textContent = profile.following ?? "--";
+    }
+
+    // 2. Fetch User Repositories for Stars & Languages
+    const reposRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`);
+    if (reposRes.ok) {
+      const repos = await reposRes.json();
+      const ownRepos = Array.isArray(repos) ? repos.filter(r => !r.fork) : [];
+
+      const totalStars = ownRepos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
+      if (starsEl) starsEl.textContent = totalStars;
+
+      // Calculate languages by frequency
+      const langCounts = {};
+      ownRepos.forEach(r => {
+        if (r.language) {
+          langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+        }
+      });
+
+      renderLanguageChart(langCanvas, langCounts);
+    }
+
+    // 3. Fetch Recent Public Events
+    const eventsRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=6`);
+    if (eventsRes.ok && activityEl) {
+      const events = await eventsRes.json();
+      renderActivityFeed(activityEl, events);
+    } else if (activityEl) {
+      activityEl.innerHTML = '<p class="activity-empty">No recent activity found.</p>';
+    }
+  } catch (err) {
+    console.error("Error fetching GitHub stats:", err);
+    if (activityEl) {
+      activityEl.innerHTML = '<p class="activity-empty">Failed to load live GitHub activity.</p>';
+    }
+  }
+}
+
+function renderLanguageChart(canvas, langCounts) {
+  if (!canvas || typeof Chart === "undefined") return;
+
+  const sortedLangs = Object.entries(langCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  if (sortedLangs.length === 0) {
+    const parent = canvas.parentElement;
+    if (parent) {
+      parent.innerHTML = '<p class="activity-empty" style="margin-top:2rem;">No language data available.</p>';
+    }
+    return;
+  }
+
+  const labels = sortedLangs.map(l => l[0]);
+  const data = sortedLangs.map(l => l[1]);
+
+  const palette = [
+    "#00d9ff",
+    "#00b4d8",
+    "#3a86ff",
+    "#7209b7",
+    "#f72585"
+  ];
+
+  if (languageChartInstance) {
+    languageChartInstance.destroy();
+  }
+
+  const ctx = canvas.getContext("2d");
+  languageChartInstance = new Chart(ctx, {
+    type: "doughnut",
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          data: data,
+          backgroundColor: palette.slice(0, labels.length),
+          borderColor: "#091220",
+          borderWidth: 2,
+          hoverOffset: 6
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: "bottom",
+          labels: {
+            color: "#cbd5e1",
+            font: { family: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif", size: 12 },
+            padding: 14,
+            usePointStyle: true
+          }
+        }
+      }
+    }
+  });
+}
+
+function renderActivityFeed(container, events) {
+  if (!Array.isArray(events) || events.length === 0) {
+    container.innerHTML = '<p class="activity-empty">No recent public activity.</p>';
+    return;
+  }
+
+  const actionMap = {
+    PushEvent: "Pushed commits to",
+    CreateEvent: "Created repository / branch in",
+    PullRequestEvent: "Pull request activity in",
+    IssuesEvent: "Issue update in",
+    IssueCommentEvent: "Commented on issue in",
+    WatchEvent: "Starred",
+    ForkEvent: "Forked"
+  };
+
+  const iconMap = {
+    PushEvent: "⬆️",
+    CreateEvent: "✨",
+    PullRequestEvent: "🔀",
+    IssuesEvent: "🐛",
+    IssueCommentEvent: "💬",
+    WatchEvent: "⭐",
+    ForkEvent: "🍴"
+  };
+
+  const html = events.slice(0, 5).map(ev => {
+    const action = actionMap[ev.type] || "Activity in";
+    const icon = iconMap[ev.type] || "📌";
+    const repoName = ev.repo && ev.repo.name ? ev.repo.name.replace(`${GITHUB_USERNAME}/`, "") : "repository";
+    const repoUrl = `https://github.com/${ev.repo ? ev.repo.name : ""}`;
+    const date = new Date(ev.created_at).toLocaleDateString("en-IN", {
+      month: "short",
+      day: "numeric"
+    });
+
+    return `
+      <div class="activity-row">
+        <span class="activity-badge">${icon}</span>
+        <div class="activity-details">
+          <span class="activity-desc">${action} <a href="${repoUrl}" target="_blank" rel="noopener noreferrer">${repoName}</a></span>
+          <span class="activity-time">${date}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  container.innerHTML = html;
+}
+
+fetchGitHubStats();
