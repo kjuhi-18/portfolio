@@ -1,3 +1,4 @@
+
 // =============================
 // Typing Animation (Name Included)
 // =============================
@@ -27,9 +28,7 @@ const sections =
   document.querySelectorAll(".section");
 
 navButtons.forEach((btn) => {
-
   btn.addEventListener("click", () => {
-
     navButtons.forEach((b) =>
       b.classList.remove("active")
     );
@@ -39,17 +38,13 @@ navButtons.forEach((btn) => {
     const target = btn.dataset.section;
 
     sections.forEach((sec) => {
-
       sec.classList.remove("active");
 
       if (sec.id === target) {
         sec.classList.add("active");
       }
-
     });
-
   });
-
 });
 
 // =============================
@@ -59,14 +54,12 @@ const themeToggle =
   document.getElementById("themeToggle");
 
 themeToggle.addEventListener("click", () => {
-
   document.body.classList.toggle("light");
 
   themeToggle.textContent =
     document.body.classList.contains("light")
       ? "🌞 Light Mode"
       : "🌙 Dark Mode";
-
 });
 
 // =============================
@@ -84,48 +77,47 @@ const repoContainer =
 let projectData = [];
 
 async function loadProjects() {
-
   try {
-
-    const res =
-      await fetch("projects.json");
-
-    projectData =
-      await res.json();
-
+    const res = await fetch("projects.json");
+    projectData = await res.json();
     displayManualProjects(projectData);
-
   } catch (error) {
-
     repoContainer.innerHTML =
       `<p style="color: var(--accent);">
         ⚠️ Unable to load projects.json
       </p>`;
   }
-
 }
 
 function displayManualProjects(projects) {
-
   repoContainer.innerHTML = "";
 
-  projects.forEach((proj) => {
+  // Show featured projects first while preserving the order of other projects
+  const sortedProjects = [...projects].sort(
+    (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+  );
 
-    const div =
-      document.createElement("div");
-
+  sortedProjects.forEach((proj) => {
+    const div = document.createElement("div");
     div.classList.add("repo");
 
-    const tagsHTML =
-      proj.tags
-        .map(
-          (tag) =>
-            `<span class="tag">${tag}</span>`
-        )
-        .join(" ");
+    // Apply featured styling only when featured is true in projects.json
+    if (proj.featured === true) {
+      div.classList.add("featured");
+    }
+
+    const tagsHTML = (proj.tags || [])
+      .map((tag) => `<span class="tag">${tag}</span>`)
+      .join(" ");
 
     div.innerHTML = `
-      <h4>${proj.name}</h4>
+      <div class="repo-title">
+        <h4>${proj.name}</h4>
+        ${proj.featured === true
+          ? '<span class="featured-badge">★ Featured</span>'
+          : ""
+        }
+      </div>
 
       <p class="repo-tags">
         ${tagsHTML}
@@ -135,15 +127,13 @@ function displayManualProjects(projects) {
         ${proj.shortDescription}
       </p>
 
-      <a href="${proj.link}" target="_blank">
+      <a href="${proj.link}" target="_blank" rel="noopener noreferrer">
         🔗 GitHub Repo
       </a>
     `;
 
     repoContainer.appendChild(div);
-
   });
-
 }
 
 // =============================
@@ -155,47 +145,29 @@ const learningContainer =
 let learningData = [];
 
 async function loadLearningRepos() {
-
   try {
+    const res = await fetch("learning.json");
+    learningData = await res.json();
 
-    const res =
-      await fetch("learning.json");
-
-    learningData =
-      await res.json();
-
-    displayLearningRepos(
-      learningData
-    );
-
+    displayLearningRepos(learningData);
   } catch (error) {
-
     learningContainer.innerHTML =
       `<p style="color: var(--accent);">
         ⚠️ Unable to load learning.json
       </p>`;
   }
-
 }
 
 function displayLearningRepos(repos) {
-
   learningContainer.innerHTML = "";
 
   repos.forEach((repo) => {
-
-    const div =
-      document.createElement("div");
-
+    const div = document.createElement("div");
     div.classList.add("repo");
 
-    const tagsHTML =
-      repo.tags
-        .map(
-          (tag) =>
-            `<span class="tag">${tag}</span>`
-        )
-        .join(" ");
+    const tagsHTML = (repo.tags || [])
+      .map((tag) => `<span class="tag">${tag}</span>`)
+      .join(" ");
 
     div.innerHTML = `
       <h4>${repo.name}</h4>
@@ -208,65 +180,46 @@ function displayLearningRepos(repos) {
         ${repo.shortDescription}
       </p>
 
-      <a href="${repo.link}" target="_blank">
+      <a href="${repo.link}" target="_blank" rel="noopener noreferrer">
         🔗 GitHub Repo
       </a>
     `;
 
     learningContainer.appendChild(div);
-
   });
-
 }
 
 // =============================
 // Unified Project Hub Search
 // =============================
 if (hubSearch) {
-
   hubSearch.addEventListener("input", (e) => {
-
     const query =
       e.target.value.toLowerCase().trim();
 
     const filteredProjects =
       projectData.filter((proj) =>
-
-        proj.name
-          .toLowerCase()
-          .includes(query)
-
-        ||
-
-        proj.tags
+        proj.name.toLowerCase().includes(query) ||
+        (proj.tags || [])
           .join(" ")
           .toLowerCase()
           .includes(query)
-
       );
 
     const filteredLearning =
       learningData.filter((repo) =>
-
-        repo.name
-          .toLowerCase()
-          .includes(query)
-
-        ||
-
-        repo.tags
+        repo.name.toLowerCase().includes(query) ||
+        (repo.tags || [])
           .join(" ")
           .toLowerCase()
           .includes(query)
-
       );
 
     displayManualProjects(filteredProjects);
     displayLearningRepos(filteredLearning);
-
   });
-
 }
+
 // =============================
 // Image Popup
 // =============================
@@ -287,61 +240,39 @@ imgPopup.innerHTML = `
   </div>
 `;
 
-document.body.appendChild(
-  imgPopup
-);
+document.body.appendChild(imgPopup);
 
-avatar.addEventListener(
-  "click",
-  () => {
-    imgPopup.style.display =
-      "flex";
-  }
-);
+avatar.addEventListener("click", () => {
+  imgPopup.style.display = "flex";
+});
 
-imgPopup.addEventListener(
-  "click",
-  (e) => {
-    if (e.target.id === "imgPopup") {
-      imgPopup.style.display =
-        "none";
-    }
+imgPopup.addEventListener("click", (e) => {
+  if (e.target.id === "imgPopup") {
+    imgPopup.style.display = "none";
   }
-);
+});
 
 // =============================
 // Fade In Animation
 // =============================
 const faders =
-  document.querySelectorAll(
-    ".fade-in"
-  );
+  document.querySelectorAll(".fade-in");
 
 const appearOptions = {
   threshold: 0.2,
-  rootMargin:
-    "0px 0px -50px 0px",
+  rootMargin: "0px 0px -50px 0px",
 };
 
 const appearOnScroll =
   new IntersectionObserver(
     (entries, observer) => {
-
       entries.forEach((entry) => {
-
         if (!entry.isIntersecting)
           return;
 
-        entry.target.classList.add(
-          "visible"
-        );
-
-        observer.unobserve(
-          entry.target
-        );
-
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
       });
-
     },
     appearOptions
   );
@@ -353,46 +284,53 @@ faders.forEach((fader) =>
 // =============================
 // Certifications Toggle
 // =============================
-
-const toggleBtn = document.getElementById("toggleCerts");
+const toggleBtn =
+  document.getElementById("toggleCerts");
 
 if (toggleBtn) {
-    const hiddenCards = document.querySelectorAll(".hidden-cert");
-    let expanded = false;
+  const hiddenCards =
+    document.querySelectorAll(".hidden-cert");
 
-    toggleBtn.addEventListener("click", () => {
-        expanded = !expanded;
+  let expanded = false;
 
-        hiddenCards.forEach(card => {
-            card.classList.toggle("show-cert", expanded);
-        });
+  toggleBtn.addEventListener("click", () => {
+    expanded = !expanded;
 
-        toggleBtn.textContent = expanded
-            ? "Show Less"
-            : "View All Certifications";
+    hiddenCards.forEach((card) => {
+      card.classList.toggle("show-cert", expanded);
     });
+
+    toggleBtn.textContent = expanded
+      ? "Show Less"
+      : "View All Certifications";
+  });
 }
+
 // =============================
 // Workshops Toggle
 // =============================
-const workshopBtn = document.getElementById("toggleWorkshops");
+const workshopBtn =
+  document.getElementById("toggleWorkshops");
 
 if (workshopBtn) {
-    const hiddenWorkshops = document.querySelectorAll(".hidden-workshop");
-    let expanded = false;
+  const hiddenWorkshops =
+    document.querySelectorAll(".hidden-workshop");
 
-    workshopBtn.addEventListener("click", () => {
-        expanded = !expanded;
+  let expanded = false;
 
-        hiddenWorkshops.forEach(card => {
-            card.classList.toggle("show-workshop", expanded);
-        });
+  workshopBtn.addEventListener("click", () => {
+    expanded = !expanded;
 
-        workshopBtn.textContent = expanded
-            ? "Show Less"
-            : "View All Workshops";
+    hiddenWorkshops.forEach((card) => {
+      card.classList.toggle("show-workshop", expanded);
     });
+
+    workshopBtn.textContent = expanded
+      ? "Show Less"
+      : "View All Workshops";
+  });
 }
+
 // =============================
 // Initial Load
 // =============================

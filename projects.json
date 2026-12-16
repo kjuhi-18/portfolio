@@ -1,130 +1,210 @@
 [
   {
-    "name": "⭐FlightWise-AI",
+    "name": "FlightWise-AI",
     "link": "https://github.com/kjuhi-18/FlightWise-AI",
-    "tags": ["Python","ML","Streamlit","Analysis","XGBoost"],
-    "shortDescription":"FlightWise AI – An end-to-end machine learning platform that predicts flight delays and provides operational recovery insights using aviation analytics and XGBoost."
+    "tags": [
+      "Python",
+      "Machine Learning",
+      "XGBoost",
+      "Streamlit",
+      "Aviation Analytics",
+      "Predictive Modeling"
+    ],
+    "shortDescription": "An end-to-end aviation intelligence platform that predicts flight delays using XGBoost and translates model predictions into operational recovery insights.",
+    "featured": true
   },
   {
-    "name": "⭐RevenIQ",
+    "name": "RevenIQ",
     "link": "https://github.com/kjuhi-18/RevenIQ",
     "tags": [
-      "Python","ML","Analysis","Streamlit","XGBoost","Dashboard","Gemini"
+      "Python",
+      "Machine Learning",
+      "XGBoost",
+      "Revenue Forecasting",
+      "Budget Optimization",
+      "Streamlit",
+      "Google Gemini"
     ],
-    "shortDescription": "RevenIQ is an AI-powered revenue intelligence platform that combines XGBoost forecasting, budget simulation, uncertainty analysis, and Gemini-powered strategic recommendations to help marketing teams make data-driven investment decisions."
+    "shortDescription": "An AI-powered revenue intelligence platform combining XGBoost forecasting, budget simulation, uncertainty analysis, and Gemini-powered recommendations to support smarter marketing investment decisions.",
+    "featured": true
   },
   {
-    "name": "⭐Nifty-100  ",
+    "name": "Nifty 100 Financial Intelligence Platform",
     "link": "https://github.com/kjuhi-18/nifty100-financial-intelligence",
     "tags": [
-  "Python",
-  "Data Analysis",
-  "ETL",
-  "Streamlit",
-  "SQLite",
-  "Pandas",
-  "Scikit-Learn",
-  "XGBoost",
-  "Clustering",
-  "Dashboard",
-  "Pytest"
-],
-    "shortDescription": "An end-to-end Nifty 100 financial analytics platform combining ETL, ML-driven clustering, stock screening, FastAPI, Streamlit dashboards, and automated financial insights."
+      "Python",
+      "Financial Analytics",
+      "Data Analysis",
+      "ETL",
+      "Machine Learning",
+      "XGBoost",
+      "KMeans Clustering",
+      "FastAPI",
+      "Streamlit",
+      "SQLite",
+      "Data Visualization",
+      "Stock Screening",
+      "Pytest"
+    ],
+    "shortDescription": "An end-to-end Nifty 100 analytics platform featuring automated ETL, financial screening, ML-driven stock clustering, peer comparison, and interactive dashboards powered by FastAPI and Streamlit.",
+    "featured": true
   },
   {
-    "name": "⭐SmartProcure",
+    "name": "SmartProcure",
     "link": "https://github.com/kjuhi-18/SmartProcure",
     "tags": [
       "Python",
-      "ML"
+      "Machine Learning",
+      "Logistics Analytics",
+      "Delivery Prediction",
+      "Dispatch Optimization"
     ],
-    "shortDescription": "SmartProcure AI predicts delivery delays and optimizes dispatch using ML-powered logistics intelligence."
+    "shortDescription": "An ML-powered procurement and logistics intelligence system that predicts delivery delays and supports optimized dispatch decisions.",
+    "featured": true
   },
-  
   {
-    "name": "⭐Mutual Fund Analytics & Risk Analysis System(BlueStock Capstone)",
+    "name": "Mutual Fund Analytics & Risk Intelligence",
     "link": "https://github.com/kjuhi-18/bluestock_mf_capstone",
     "tags": [
-      "Python","SQL","Analysis","PowerBI","HTML"
+      "Python",
+      "SQL",
+      "Financial Analytics",
+      "Risk Analysis",
+      "ETL",
+      "Power BI",
+      "Data Visualization",
+      "HTML"
     ],
-    "shortDescription": "Comprehensive mutual fund analytics capstone covering ETL, performance analysis, risk modeling, dashboards, and automation."
+    "shortDescription": "A financial analytics capstone integrating ETL pipelines, mutual fund performance evaluation, risk analysis, interactive Power BI dashboards, and reporting automation.",
+    "featured": true
   },
   {
-    "name": "⭐UIDAI Aadhaar Decision Intelligence System",
+    "name": "UIDAI Aadhaar Decision Intelligence System",
     "link": "https://github.com/kjuhi-18/uidai-decision-intelligence-system",
     "tags": [
       "Python",
-      "ML","Analysis"
+      "Data Analytics",
+      "Exploratory Data Analysis",
+      "Anomaly Detection",
+      "Machine Learning",
+      "Time Series Forecasting",
+      "Hackathon"
     ],
-    "shortDescription": "Hackathon project that transforms UIDAI Aadhaar enrolment and update data into actionable insights using EDA anomaly detection and machine learning forecasting"
+    "shortDescription": "A hackathon-driven decision intelligence platform that analyzes UIDAI enrolment and update data using exploratory analysis, anomaly detection, and ML-based forecasting to uncover actionable trends.",
+    "featured": true
+  },
+  {
+    "name": "RetinaAI",
+    "link": "https://github.com/kjuhi-18/RetinaAI",
+    "tags": [
+      "Python",
+      "Deep Learning",
+      "Computer Vision",
+      "DenseNet-121",
+      "Medical AI",
+      "Explainable AI",
+      "Grad-CAM++",
+      "Neuro-Symbolic AI",
+      "Quantum Machine Learning"
+    ],
+    "shortDescription": "An explainable diabetic retinopathy detection system combining DenseNet-121, Quantum Machine Learning, and Neuro-Symbolic AI to support retinal disease grading and interpretable clinical decision support.",
+    "featured": true
+  },
+  {
+    "name": "BugForge",
+    "link": "https://github.com/kjuhi-18/bugforge",
+    "tags": [
+      "Python",
+      "Agentic AI",
+      "Multi-Agent Systems",
+      "LangGraph",
+      "LLM",
+      "Automated Debugging",
+      "Code Repair",
+      "Test Automation"
+    ],
+    "shortDescription": "An agentic AI debugging system that detects software bugs, generates test cases, proposes code repairs, and validates fixes through coordinated LLM-powered agents and automated testing.",
+    "featured": true
   },
   {
     "name": "Sales Forecasting",
     "link": "https://github.com/kjuhi-18/Sales-Forecasting",
     "tags": [
-      "Analysis","ML","Python","Scikit-Learn","Streamlit","Forecasting","XGBoost"
+      "Python",
+      "Machine Learning",
+      "XGBoost",
+      "Forecasting",
+      "Anomaly Detection",
+      "Streamlit",
+      "Scikit-learn"
     ],
-    "shortDescription": "Built an XGBoost-based forecasting dashboard with anomaly detection and product demand segmentation for inventory planning."
+    "shortDescription": "An interactive sales forecasting platform using XGBoost, anomaly detection, and product segmentation to support inventory planning.",
+    "featured": false
   },
-    
-  
   {
     "name": "Employee Attrition Prediction",
     "link": "https://github.com/kjuhi-18/Employee_Attrition_Prediction",
     "tags": [
-      "Analysis","ML","Python","Scikit-Learn"
+      "Python",
+      "Machine Learning",
+      "Scikit-learn",
+      "HR Analytics",
+      "Classification"
     ],
-    "shortDescription": "Built a machine-learning system to identify employee attrition risks and provide data-driven HR retention insights."
+    "shortDescription": "An ML-based HR analytics system that identifies employee attrition patterns and estimates retention risks.",
+    "featured": false
   },
-  
   {
     "name": "Migrant Health Records (SIH 2025)",
     "link": "https://github.com/kjuhi-18/migrant-health-records",
     "tags": [
       "React.js",
-      "CSS / Tailwind",
+      "Tailwind CSS",
       "Node.js",
       "Express.js",
-      "MySQL"
+      "MySQL",
+      "Full Stack"
     ],
-    "shortDescription": "Full-stack application for managing migrant health records under SIH 2025 initiative."
+    "shortDescription": "A full-stack health record management application developed for the Smart India Hackathon 2025 initiative.",
+    "featured": false
   },
   {
     "name": "Customer Churn Predictor",
     "link": "https://github.com/kjuhi-18/Customer-Churn-Prediction",
     "tags": [
       "Python",
-      "ML"
+      "Machine Learning",
+      "Classification",
+      "Customer Analytics",
+      "Scikit-learn"
     ],
-    "shortDescription": "End-to-end machine learning project to analyze, model, and predict customer churn using EDA and advanced classification techniques."
+    "shortDescription": "An end-to-end churn prediction system combining customer analytics and classification models to identify customers at risk of leaving.",
+    "featured": false
   },
   {
     "name": "Mapping Unsafe Drinking Water Zones",
     "link": "https://github.com/kjuhi-18/Mapping-Unsafe-Drinking-Water-Zones",
     "tags": [
       "Python",
+      "Machine Learning",
       "Streamlit",
-      "ML"
+      "Geospatial Analytics",
+      "Clustering"
     ],
-    "shortDescription": "Geospatial map visualising unsafe drinking water zones across districts using ML clustering."
+    "shortDescription": "A geospatial analytics platform that identifies potentially unsafe drinking water zones using groundwater quality data and ML-based analysis.",
+    "featured": false
   },
   {
     "name": "English French Translator",
     "link": "https://github.com/kjuhi-18/English-French-Translator",
     "tags": [
       "Python",
-      "GenAI"
+      "Natural Language Processing",
+      "Transformers",
+      "Deep Learning"
     ],
-    "shortDescription": "Translator to translate between English and French using Tranformers."
-  },
-  {
-    "name": "House Price Predictor",
-    "link": "https://github.com/kjuhi-18/House-price-predictor",
-    "tags": [
-      "Python",
-      "ML"
-    ],
-    "shortDescription": "Machine-learning model predicting house prices using historical datasets."
+    "shortDescription": "An English-to-French and French-to-English translation application powered by transformer-based language models.",
+    "featured": false
   },
   {
     "name": "Movie Data Dashboard",
@@ -133,21 +213,37 @@
       "Python",
       "MySQL",
       "Flask",
+      "Data Analytics",
+      "Dashboard",
       "HTML",
       "CSS"
     ],
-    "shortDescription": "Interactive dashboard analysing movie ticket sales and user behaviour from BookMyShow data."
+    "shortDescription": "An interactive BookMyShow analytics dashboard exploring movie ticket sales and customer behaviour using Python, MySQL, and Flask.",
+    "featured": false
   },
-  
   {
     "name": "Student Management System",
     "link": "https://github.com/kjuhi-18/Student-Management-System",
     "tags": [
       "Python",
-      "SQL",
-      "Streamlit"
+      "MySQL",
+      "Streamlit",
+      "CRUD"
     ],
-    "shortDescription": "Streamlit + MySQL based student management system for students."
+    "shortDescription": "A Streamlit-based student management application with MySQL integration for managing student records and academic information.",
+    "featured": false
+  },
+  {
+    "name": "House Price Predictor",
+    "link": "https://github.com/kjuhi-18/House-price-predictor",
+    "tags": [
+      "Python",
+      "Machine Learning",
+      "Regression",
+      "Scikit-learn"
+    ],
+    "shortDescription": "A regression-based ML model that estimates house prices using historical housing data and predictive features.",
+    "featured": false
   },
   {
     "name": "Employee Payroll Management System",
@@ -155,33 +251,42 @@
     "tags": [
       "Java",
       "JDBC",
-      "JavaFX"
+      "JavaFX",
+      "MySQL"
     ],
-    "shortDescription": "An employee payroll system manages records, calculates salaries, and generates accurate payroll reports efficiently."
+    "shortDescription": "A Java-based payroll management application for employee records, salary calculations, and payroll reporting.",
+    "featured": false
   },
-  
   {
     "name": "Mail Automator",
     "link": "https://github.com/kjuhi-18/Mail-Automator",
     "tags": [
-      "Python"
+      "Python",
+      "Automation",
+      "Email Automation"
     ],
-    "shortDescription": "Tool to automate sending templated emails for campaigns & reminders."
+    "shortDescription": "A Python automation utility for sending templated emails for campaigns, notifications, and reminders.",
+    "featured": false
   },
   {
     "name": "Password Generator",
     "link": "https://github.com/kjuhi-18/Password-Generator",
     "tags": [
-      "Python"
+      "Python",
+      "Randomization",
+      "Password Utility"
     ],
-    "shortDescription": "Simple Python script to generate strong random passwords."
+    "shortDescription": "A Python utility that generates randomized passwords with configurable complexity.",
+    "featured": false
   },
   {
     "name": "Currency Converter",
     "link": "https://github.com/kjuhi-18/Currency-Convertor",
     "tags": [
-      "C"
+      "C",
+      "Programming Fundamentals"
     ],
-    "shortDescription": "Console-based currency conversion tool written in C."
+    "shortDescription": "A console-based currency conversion utility implemented in C.",
+    "featured": false
   }
 ]
