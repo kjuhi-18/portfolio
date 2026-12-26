@@ -14,6 +14,26 @@
     "featured": true
   },
   {
+    "name": "ScamShield-AI",
+    "link": "https://github.com/kjuhi-18/ScamShield-AI",
+    "tags": [
+      "Python",
+      "Machine Learning",
+      "Cybersecurity",
+      "Artificial Intelligence",
+      "Phishing Detection",
+      "Spam Detection",
+      "Threat Intelligence",
+      "FastAPI",
+      "PostgreSQL",
+      "DistilBERT",
+      "TensorFlow",
+      "Gemini AI"
+    ],
+    "shortDescription": "An AI-powered cybersecurity platform that detects SMS scams, identifies phishing URLs, and investigates digital threats through multi-model intelligence and explainable risk analysis.",
+    "featured": true
+  },
+  {
     "name": "RevenIQ",
     "link": "https://github.com/kjuhi-18/RevenIQ",
     "tags": [
@@ -63,22 +83,6 @@
     "featured": true
   },
   {
-    "name": "Mutual Fund Analytics & Risk Intelligence",
-    "link": "https://github.com/kjuhi-18/bluestock_mf_capstone",
-    "tags": [
-      "Python",
-      "SQL",
-      "Financial Analytics",
-      "Risk Analysis",
-      "ETL",
-      "Power BI",
-      "Data Visualization",
-      "HTML"
-    ],
-    "shortDescription": "A financial analytics capstone integrating ETL pipelines, mutual fund performance evaluation, risk analysis, interactive Power BI dashboards, and reporting automation.",
-    "featured": true
-  },
-  {
     "name": "UIDAI Aadhaar Decision Intelligence System",
     "link": "https://github.com/kjuhi-18/uidai-decision-intelligence-system",
     "tags": [
@@ -125,6 +129,22 @@
     ],
     "shortDescription": "An agentic AI debugging system that detects software bugs, generates test cases, proposes code repairs, and validates fixes through coordinated LLM-powered agents and automated testing.",
     "featured": true
+  },
+  {
+    "name": "Mutual Fund Analytics & Risk Intelligence",
+    "link": "https://github.com/kjuhi-18/bluestock_mf_capstone",
+    "tags": [
+      "Python",
+      "SQL",
+      "Financial Analytics",
+      "Risk Analysis",
+      "ETL",
+      "Power BI",
+      "Data Visualization",
+      "HTML"
+    ],
+    "shortDescription": "A financial analytics capstone integrating ETL pipelines, mutual fund performance evaluation, risk analysis, interactive Power BI dashboards, and reporting automation.",
+    "featured": false
   },
   {
     "name": "Sales Forecasting",

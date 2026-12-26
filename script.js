@@ -1,24 +1,5 @@
 
 // =============================
-// Typing Animation (Name Included)
-// =============================
-const typingText =
-  "Kunal Jhindal — AI & ML Enthusiast | Python Developer | Data Analyst";
-
-let index = 0;
-
-function typeEffect() {
-  if (index < typingText.length) {
-    document.getElementById("typing").textContent +=
-      typingText.charAt(index);
-    index++;
-    setTimeout(typeEffect, 60);
-  }
-}
-
-window.onload = typeEffect;
-
-// =============================
 // Section Navigation
 // =============================
 const navButtons =
@@ -54,12 +35,12 @@ const themeToggle =
   document.getElementById("themeToggle");
 
 themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("light");
+  document.body.classList.toggle("dark");
 
   themeToggle.textContent =
-    document.body.classList.contains("light")
-      ? "🌞 Light Mode"
-      : "🌙 Dark Mode";
+    document.body.classList.contains("dark")
+      ? "Light mode"
+      : "Dark mode";
 });
 
 // =============================
@@ -82,6 +63,7 @@ async function loadProjects() {
     projectData = await res.json();
     displayManualProjects(projectData);
   } catch (error) {
+    if (window.PROJECTS) return displayManualProjects(projectData = PROJECTS);
     repoContainer.innerHTML =
       `<p style="color: var(--accent);">
         ⚠️ Unable to load projects.json
@@ -151,6 +133,7 @@ async function loadLearningRepos() {
 
     displayLearningRepos(learningData);
   } catch (error) {
+    if (window.LEARNING) return displayLearningRepos(learningData = LEARNING);
     learningContainer.innerHTML =
       `<p style="color: var(--accent);">
         ⚠️ Unable to load learning.json
