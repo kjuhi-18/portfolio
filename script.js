@@ -34,14 +34,28 @@ navButtons.forEach((btn) => {
 const themeToggle =
   document.getElementById("themeToggle");
 
-themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
+// Dark mode is the default on every page load.
+// Theme changes are temporary and are not persisted.
+if (themeToggle) {
+  document.body.classList.add("dark");
 
-  themeToggle.textContent =
-    document.body.classList.contains("dark")
-      ? "Light mode"
-      : "Dark mode";
-});
+  const updateThemeToggle = () => {
+    const isDark = document.body.classList.contains("dark");
+    themeToggle.setAttribute("aria-checked", String(isDark));
+    themeToggle.setAttribute(
+      "aria-label",
+      isDark ? "Dark mode is on. Switch to light mode" : "Light mode is on. Switch to dark mode"
+    );
+    themeToggle.title = isDark ? "Dark mode is on. Switch to light mode" : "Light mode is on. Switch to dark mode";
+  };
+
+  updateThemeToggle();
+
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    updateThemeToggle();
+  });
+}
 
 // =============================
 // Project Hub Search
